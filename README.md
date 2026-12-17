@@ -23,9 +23,53 @@
 
 </div>
 
+An AI-powered Instagram content automation system that transforms user prompts into AI-generated images, enables human approval through Telegram, and integrates automated Instagram publishing using the Meta Graph API.
+
+---
+
+## ✨ Features
+
+| | | |
+|:---:|:---:|:---:|
+| 📱 Telegram-based user interaction | 🧠 Intelligent prompt enhancement using Groq LLM | 🎨 AI image generation using Pollinations AI |
+| ✋ Human-in-the-loop approval system | ✅ Approve and reject functionality | ☁️ Cloudinary-based image hosting |
+| 📤 Instagram publishing integration | 🔐 Environment-based credential management | ♻️ Error handling and workflow recovery |
+| 🧩 Modular Python architecture | | |
+
 ---
 
 ## 🏗️ System Architecture
+
+<details>
+<summary><b>📜 Simple text view</b></summary>
+
+```text
+User Prompt (Telegram)
+        |
+        v
+Groq LLM Prompt Enhancement
+        |
+        v
+Pollinations AI Image Generation
+        |
+        v
+Telegram Approval System
+        |
+        +--- Rejected --> Request New Prompt
+        |
+     Approved
+        |
+        v
+Cloudinary Image Hosting
+        |
+        v
+Meta Graph API
+        |
+        v
+Instagram Post
+```
+
+</details>
 
 ```mermaid
 flowchart TB
@@ -234,6 +278,17 @@ flowchart LR
 | **☁️ Cloud Infrastructure** | **📱 Social Media APIs** | **🤖 Automation** |
 | <img src="https://cdn.simpleicons.org/cloudinary/3448C5" width="42" alt="Cloudinary"><br>![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat-square) | <img src="https://cdn.simpleicons.org/telegram/26A5E4" width="42" alt="Telegram"> <img src="https://cdn.simpleicons.org/instagram/E4405F" width="42" alt="Instagram"> <img src="https://cdn.simpleicons.org/meta/0467DF" width="42" alt="Meta"><br>![APIs](https://img.shields.io/badge/Bot_API_·_Graph_API-F97316?style=flat-square) | <h3>🔁</h3>![Polling](https://img.shields.io/badge/Long_Polling-06B6D4?style=flat-square)<br>![Dotenv](https://img.shields.io/badge/python--dotenv-22C55E?style=flat-square) |
 
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| Groq | LLM prompt enhancement |
+| Pollinations AI | Image generation |
+| Telegram Bot API | User interaction and approval |
+| Cloudinary | Cloud image hosting |
+| Meta Graph API | Instagram publishing |
+| Requests | REST API integration |
+| Python-dotenv | Environment management |
+
 </div>
 
 ---
@@ -341,8 +396,47 @@ flowchart TB
 ├── ⚙️ pyproject.toml           → Project metadata
 ├── 🐍 .python-version          → Python 3.11
 ├── 🖼️ generated_image.jpg      → Latest output
+├── 🔑 .env.example             → Credential template
+├── 🚫 .gitignore               → Ignored files
+├── 📖 README.md                → Documentation
 └── 🔐 .env                     → Secrets (local, git-ignored)
 ```
+
+---
+
+## ⚙️ Installation
+
+```bash
+git clone https://github.com/techakash32/AI-Instagram-Content-Automation.git
+
+cd AI-Instagram-Content-Automation
+
+python -m venv .venv
+```
+
+Activate the virtual environment on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## 🔐 Environment Configuration
+
+Create a `.env` file using `.env.example` and configure your API credentials.
+
+## ▶️ Usage
+
+```bash
+python -u main.py
+```
+
+Send an image prompt to the Telegram bot, review the generated image, and approve or reject the proposed Instagram post.
 
 ---
 
@@ -355,9 +449,11 @@ flowchart TB
         N1(["AI captions and hashtags"])
         N2(["Daily scheduling"])
         N3(["Multiple account support"])
-        N4(["AI reel generation"])
+        N4(["AI reel and video generation"])
         N5(["Docker deployment"])
-        N6(["Analytics dashboard"])
+        N6(["Analytics and performance tracking"])
+        N7(["Database integration"])
+        N8(["Web-based admin dashboard"])
     end
     subgraph T["🧪 Integration Testing"]
         direction TB
@@ -375,19 +471,25 @@ flowchart TB
 
     V1 ~~~ V2 ~~~ V3 ~~~ V4 ~~~ V5
     T1 ~~~ T2
-    N1 ~~~ N2 ~~~ N3 ~~~ N4 ~~~ N5 ~~~ N6
+    N1 ~~~ N2 ~~~ N3 ~~~ N4 ~~~ N5 ~~~ N6 ~~~ N7 ~~~ N8
 
     classDef done fill:#15803d,stroke:#86efac,color:#fff
     classDef test fill:#c2410c,stroke:#fdba74,color:#fff
     classDef plan fill:#7c3aed,stroke:#c4b5fd,color:#fff
     class V1,V2,V3,V4,V5 done
     class T1,T2 test
-    class N1,N2,N3,N4,N5,N6 plan
+    class N1,N2,N3,N4,N5,N6,N7,N8 plan
 
     style V fill:transparent,stroke:#22c55e,stroke-width:2px
     style T fill:transparent,stroke:#f97316,stroke-width:2px
     style N fill:transparent,stroke:#8b5cf6,stroke-width:2px
 ```
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
 
 ---
 
