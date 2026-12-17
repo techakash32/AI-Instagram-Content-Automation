@@ -1,0 +1,10 @@
+requests
+schedule
+python-dotenv
+requests
+schedule
+python-dotenv
+groq
+huggingface_hub
+pillow
+cloudinary
